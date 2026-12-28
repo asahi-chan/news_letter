@@ -23,17 +23,44 @@ jobs:
       - name: Check version
         run: codex --version
 
-      - name: Test Web Search
+      - name: Test Multi Agent Web Search
         env:
           CODEX_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           CODEX_HOME: ${{ runner.temp }}/codex-test
         run: |
           mkdir -p "$CODEX_HOME"
-      
 
           codex exec \
             --trust \
             --sandbox read-only \
             --web-search live \
             --json \
-            "内蔵Web検索ツールを使用してOpenAIの最新の公式発表を1件調べてください。タイトル、公開日、出典URLを報告してください。シェルによる検索は禁止します。"
+            "あなたはニュース編集部のManagerです。
+
+            今回はマルチエージェントの結合テストを行います。
+
+            以下の2つのカスタムサブエージェントを
+            実際に起動し、並列で調査させてください。
+
+            1. ai_researcher
+              最新の生成AI関連ニュースを1件調査する。
+
+            2. se_researcher
+              最新のソフトウェア工学関連ニュースを1件調査する。
+
+            各エージェントは内蔵Web検索を使用してください。
+
+            以下の項目を報告してください。
+
+            - 起動したエージェント名
+            - Web検索の成否
+            - 記事タイトル
+            - 公開日
+            - 記事の概要
+            - 出典URL
+
+            全サブエージェントの完了を待ってから
+            最終結果を出力してください。
+
+            親エージェントによる代理調査は禁止します。
+            起動できない場合はその旨を報告してください。"
