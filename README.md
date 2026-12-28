@@ -84,7 +84,7 @@ AI・LLM担当とソフトウェア工学担当の2名に調査を依頼した�
 ```yaml
 steps:
   - name: Checkout
-    uses: actions/checkout@v4
+    uses: actions/checkout@v5
     with:
       persist-credentials: false
 
