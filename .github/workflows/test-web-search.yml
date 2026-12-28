@@ -17,12 +17,19 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Write Codex config
+        run: |
+          mkdir -p "${CODEX_HOME:-$HOME/.codex}"
+          cat <<'EOF' > "${CODEX_HOME:-$HOME/.codex}/config.toml"
+          web_search = "live"
+          EOF
+
       - name: Test Codex Web Search
         uses: openai/codex-action@v1
         with:
           openai-api-key: ${{ secrets.OPENAI_API_KEY }}
           permission-profile: ":read-only"
-          codex-args: '["--web-search", "live"]'
+          codex-args: '["-c", "web_search=\"live\""]'
           prompt: |
             この実行はWeb検索機能の単体テストです。
             サブエージェントは起動しないでください。
