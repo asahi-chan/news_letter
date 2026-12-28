@@ -32,7 +32,6 @@ jobs:
       
 
           codex exec \
-            --skip-git-repo-check \
             --sandbox read-only \
             --web-search live \
             --json \
