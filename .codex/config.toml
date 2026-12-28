@@ -1,0 +1,11 @@
+# Web検索
+web_search = "live"
+
+# 親エージェントの推論レベル
+model_reasoning_effort = "medium"
+
+# マルチエージェント設定
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 8
+default_subagent_reasoning_effort = "medium"
