@@ -1,24 +1,39 @@
-steps:
-  - name: Checkout
-    uses: actions/checkout@v5
-    with:
-      persist-credentials: false
+name: Test Codex Direct
 
-  - name: Install Codex CLI
-    run: npm install -g @openai/codex@0.180.0
+on:
+  workflow_dispatch:
 
-  - name: Check version
-    run: codex --version
+permissions:
+  contents: read
 
-  - name: Test Web Search
-    env:
-      CODEX_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-      CODEX_HOME: ${{ runner.temp }}/codex-test
-    run: |
-      mkdir -p "$CODEX_HOME"
+jobs:
+  test-direct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
 
-      codex exec \
-        --sandbox read-only \
-        --web-search live \
-        --json \
-        "内蔵Web検索ツールを使用してOpenAIの最新の公式発表を1件調べてください。"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Install Codex CLI
+        run: npm install -g @openai/codex@0.180.0
+
+      - name: Check version
+        run: codex --version
+
+      - name: Test Web Search
+        env:
+          CODEX_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CODEX_HOME: ${{ runner.temp }}/codex-test
+        run: |
+          mkdir -p "$CODEX_HOME"
+      
+
+          codex exec \
+            --skip-git-repo-check \
+            --sandbox read-only \
+            --web-search live \
+            --json \
+            "内蔵Web検索ツールを使用してOpenAIの最新の公式発表を1件調べてください。タイトル、公開日、出典URLを報告してください。シェルによる検索は禁止します。"
