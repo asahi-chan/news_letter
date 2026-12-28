@@ -17,6 +17,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Install Codex CLI
+        run: npm install -g @openai/codex@0.180.0
+
       - name: Check version
         run: codex --version
 
