@@ -12,8 +12,10 @@ jobs:
     timeout-minutes: 10
 
     steps:
-      - name: Install Codex CLI
-        run: npm install -g @openai/codex@0.180.0
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - name: Check version
         run: codex --version
