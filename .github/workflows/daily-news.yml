@@ -25,6 +25,7 @@ jobs:
         with:
           openai-api-key: ${{ secrets.OPENAI_API_KEY }}
           permission-profile: ":read-only"
+          codex-args: '["-c", "web_search=\"live\""]'
           prompt-file: prompts/daily_news.md
           output-file: news.txt
 
