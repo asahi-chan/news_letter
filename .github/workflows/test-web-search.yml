@@ -22,7 +22,7 @@ jobs:
         with:
           openai-api-key: ${{ secrets.OPENAI_API_KEY }}
           permission-profile: ":read-only"
-          codex-args: '["-c", "web_search=\"live\""]'
+          codex-args: '["--search"]'
           prompt: |
             この実行はWeb検索機能の単体テストです。
             サブエージェントは起動しないでください。
