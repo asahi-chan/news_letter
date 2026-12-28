@@ -45,3 +45,6 @@ jobs:
 
       - name: Show test result
         run: cat test_result.txt
+      
+      - name: Check Codex CLI version
+        run: codex --version
