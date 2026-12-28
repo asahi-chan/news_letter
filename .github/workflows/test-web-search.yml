@@ -1,0 +1,47 @@
+name: Test Web Search
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Test Codex Web Search
+        uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          permission-profile: ":read-only"
+          codex-args: '["-c", "web_search=\"live\""]'
+          prompt: |
+            この実行はWeb検索機能の単体テストです。
+            サブエージェントは起動しないでください。
+
+            Codexの内蔵Web検索ツールを使用し、
+            OpenAIの最新の公式発表を1件検索してください。
+
+            以下を報告してください。
+
+            - Web検索ツールが利用可能か
+            - 実際にWeb検索を実行できたか
+            - 検索結果のタイトル
+            - 公開日
+            - 出典URL
+            - エラーが発生した場合はその詳細
+
+            curlやPythonなどによる直接アクセスは禁止です。
+            検索できない場合は、その旨を正直に報告してください。
+          output-file: test_result.txt
+
+      - name: Show test result
+        run: cat test_result.txt
