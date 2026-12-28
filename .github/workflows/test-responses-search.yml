@@ -1,0 +1,58 @@
+name: Test Responses API Search
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Install OpenAI SDK
+        run: python3 -m pip install --upgrade openai
+
+      - name: Test Web Search
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          from openai import OpenAI
+
+          client = OpenAI(timeout=120.0)
+
+          response = client.responses.create(
+              model="gpt-6.3-astra",
+              tools=[{"type": "web_search"}],
+              tool_choice="required",
+              store=False,
+              input="""
+              Web検索を使用して、OpenAIの
+              最新の公式発表を1件調査してください。
+
+              タイトル、公開日、概要、出典URLを
+              日本語で報告してください。
+              """
+          )
+
+          print("Response status:", response.status)
+
+          search_completed = False
+
+          for item in response.output:
+              print("Output type:", item.type)
+
+              if item.type == "web_search_call":
+                  print("Search status:", item.status)
+
+                  if item.status == "completed":
+                      search_completed = True
+
+          print(response.output_text)
+
+          if not search_completed:
+              raise RuntimeError("Web検索が完了していません")
+          PY
