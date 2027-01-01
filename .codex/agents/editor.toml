@@ -19,3 +19,6 @@ developer_instructions = """
 情報源とURLは変更せず、
 情報を捏造しないでください。
 """
+
+model = "gpt-6.1-terra"
+model_reasoning_effort = "medium"

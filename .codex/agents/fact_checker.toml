@@ -19,3 +19,6 @@ Web検索を使用して、提示された情報の
 
 情報が確認できない場合は捏造しないでください。
 """
+
+model = "gpt-6.1-terra"
+model_reasoning_effort = "medium"
